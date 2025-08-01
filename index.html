@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story</title>
+    <!-- Tailwind CSS for a clean and modern design framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importing elegant fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- anime.js for advanced animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        /* CSS variables for consistent colors */
+        :root {
+            --bg-color-start: #ffc0cb; /* Soft pink */
+            --bg-color-end: #ff69b4;   /* Deep pink */
+            --final-bg-color: #d14d89; /* A beautiful magenta for the final page */
+            --heart-color: #ff4d94;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-color-start) 0%, var(--bg-color-end) 100%);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            touch-action: manipulation;
+            /* Animated background gradient */
+            background-size: 200% 200%;
+            animation: backgroundGradient 15s ease infinite;
+        }
+
+        @keyframes backgroundGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Frosted Glass Effect - a key Figma design element */
+        .frosted-glass {
+            backdrop-filter: blur(15px);
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Container for each "page" of the story */
+        .story-page {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 600px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease-in-out;
+            padding-top: 6rem; /* Make space for the navbar */
+        }
+
+        .story-page.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 20;
+        }
+
+        /* Custom button animation */
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        .cta-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Heart animation styling */
+        #heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 5; /* Lowered z-index for background hearts */
+        }
+
+        #button-heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 20; /* Keep button hearts on top of page content */
+        }
+
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--heart-color);
+            transform: rotate(-45deg);
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--heart-color);
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -15px;
+            left: 0;
+        }
+        .heart::after {
+            left: 15px;
+            top: 0;
+        }
+        
+        .final-text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .final-page-heading {
+            color: #fff; /* White text for contrast */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Stronger shadow */
+            animation: pulse-red 2s infinite;
+        }
+        
+        @keyframes pulse-red {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="p-4">
+    <!-- Modern Navbar with a frosted glass effect -->
+    <nav class="navbar frosted-glass p-4 rounded-b-3xl">
+        <h1 id="navbar-title" class="text-2xl md:text-3xl font-['Pacifico'] text-white text-center">A Story of Us</h1>
+    </nav>
+    
+    <!-- Heart container for the continuous rain effect -->
+    <div id="heart-container"></div>
+    
+    <!-- Heart container for individual button clicks -->
+    <div id="button-heart-container"></div>
+    
+    <!-- All pages are defined here. We will use JavaScript to show and hide them. -->
+
+    <!-- Page 1: Introduction -->
+    <div id="page-0" class="story-page active">
+        <div class="frosted-glass rounded-3xl p-8 md:p-12 text-center flex flex-col items-center">
+            <h1 class="text-4xl md:text-5xl font-['Pacifico'] text-rose-600 mb-4">A Story of Us</h1>
+            <p class="text-lg md:text-xl font-medium text-white leading-relaxed mb-6">
+                Ready to take a short journey through our memories and see a little surprise I made for you?
+            </p>
+            <button id="next-btn-0" class="cta-button bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-lg">
+                Let's Go!
+            </button>
+        </div>
+    </div>
+    
+    <!-- Page 2: New message about how you met -->
+    <div id="page-1" class="story-page">
+        <div class="frosted-glass rounded-3xl p-8 md:p-12 text-center flex flex-col items-center">
+            <h2 class="text-3xl md:text-4xl font-['Pacifico'] text-rose-600 mb-4">Our Timeline</h2>
+            <p class="text-lg md:text-xl font-medium text-white leading-relaxed mb-6">
+                I'll never forget our journey. We met on social media in December, had our first real-life date in February, and now we're celebrating almost two wonderful years together!
+            </p>
+            <button id="next-btn-1" class="cta-button bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-lg">
+                Our Story
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 3: First memory (re-indexed) -->
+    <div id="page-2" class="story-page">
+        <div class="frosted-glass rounded-3xl p-8 md:p-12 text-center flex flex-col items-center">
+            <h2 class="text-3xl md:text-4xl font-['Pacifico'] text-rose-600 mb-4">Remember When?</h2>
+            <p class="text-lg md:text-xl font-medium text-white leading-relaxed mb-6">
+                I'll never forget the day we met. Your eyes sparkled, and I knew right then that my life was about to change for the better.
+            </p>
+            <button id="next-btn-2" class="cta-button bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-lg">
+                Tell Me More
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 4: Praise for her qualities (re-indexed) -->
+    <div id="page-3" class="story-page">
+        <div class="frosted-glass rounded-3xl p-8 md:p-12 text-center flex flex-col items-center">
+            <h2 class="text-3xl md:text-4xl font-['Pacifico'] text-rose-600 mb-4">Your Amazing Smile</h2>
+            <p class="text-lg md:text-xl font-medium text-white leading-relaxed mb-6">
+                Your smile is my favorite thing in the world. It’s so infectious and full of joy, and it instantly makes my day better.
+            </p>
+            <button id="next-btn-3" class="cta-button bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-lg">
+                Keep Going
+            </button>
+        </div>
+    </div>
+    
+    <!-- Page 5: Another message (re-indexed) -->
+    <div id="page-4" class="story-page">
+        <div class="frosted-glass rounded-3xl p-8 md:p-12 text-center flex flex-col items-center">
+            <h2 class="text-3xl md:text-4xl font-['Pacifico'] text-rose-600 mb-4">My Rock</h2>
+            <p class="text-lg md:text-xl font-medium text-white leading-relaxed mb-6">
+                You're my biggest supporter and my best friend. Through all the ups and downs, I know I can always count on you.
+            </p>
+            <button id="next-btn-4" class="cta-button bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-lg">
+                You're the Best
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 6: New message added here -->
+    <div id="page-5" class="story-page">
+        <div class="frosted-glass rounded-3xl p-8 md:p-12 text-center flex flex-col items-center">
+            <h2 class="text-3xl md:text-4xl font-['Pacifico'] text-rose-600 mb-4">The Future is Ours</h2>
+            <p class="text-lg md:text-xl font-medium text-white leading-relaxed mb-6">
+                I can't wait to see all the new memories we'll make together. Every day with you is a new adventure, and I wouldn't trade it for anything.
+            </p>
+            <button id="next-btn-5" class="cta-button bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-lg">
+                Let's Make More
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 7: New message added here -->
+    <div id="page-6" class="story-page">
+        <div class="frosted-glass rounded-3xl p-8 md:p-12 text-center flex flex-col items-center">
+            <h2 class="text-3xl md:text-4xl font-['Pacifico'] text-rose-600 mb-4">My Soulmate</h2>
+            <p class="text-lg md:text-xl font-medium text-white leading-relaxed mb-6">
+                You complete me in a way I never thought possible. You are my other half, my best friend, and the love of my life.
+            </p>
+            <button id="next-btn-6" class="cta-button bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-lg">
+                Almost there...
+            </button>
+        </div>
+    </div>
+    
+    <!-- Page 8: The grand finale (re-indexed) -->
+    <div id="page-7" class="story-page final-page">
+        <div class="frosted-glass rounded-3xl p-8 md:p-12 text-center flex flex-col justify-center items-center h-full">
+            <h2 class="text-4xl md:text-6xl font-['Pacifico'] final-page-heading mb-4">Happy Girlfriend Day!</h2>
+            <p class="text-lg md:text-xl font-medium text-white leading-relaxed final-text-shadow">
+                Thank you for being you. You are my everything.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let currentPageIndex = 0;
+            const pages = document.querySelectorAll('.story-page');
+            
+            // Function to handle page transitions
+            function goToNextPage() {
+                if (currentPageIndex < pages.length - 1) {
+                    const currentPage = pages[currentPageIndex];
+                    const nextPage = pages[currentPageIndex + 1];
+
+                    // Animate the current page out
+                    anime({
+                        targets: currentPage,
+                        opacity: 0,
+                        translateX: '-50%',
+                        translateY: '-40%', // Move up and out
+                        scale: 0.9,
+                        duration: 600,
+                        easing: 'easeInOutQuart',
+                        complete: () => {
+                            currentPage.classList.remove('active');
+                            currentPage.style.pointerEvents = 'none';
+
+                            // Animate the next page in
+                            nextPage.classList.add('active');
+                            anime({
+                                targets: nextPage,
+                                opacity: [0, 1],
+                                translateX: '-50%',
+                                translateY: ['-60%', '-50%'], // Slide down and in
+                                scale: [0.9, 1],
+                                duration: 800,
+                                easing: 'spring(1, 80, 10, 0)' // Bouncy spring effect
+                            });
+                        }
+                    });
+                    currentPageIndex++;
+                }
+            }
+            
+            // Heart animation for each button click
+            function animateButtonHeart(button) {
+                const buttonHeartContainer = document.getElementById('button-heart-container');
+                const rect = button.getBoundingClientRect();
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                
+                const size = Math.random() * 20 + 10;
+                heart.style.width = size + 'px';
+                heart.style.height = size + 'px';
+                heart.style.left = rect.left + rect.width / 2 + 'px';
+                heart.style.top = rect.top + rect.height / 2 + 'px';
+
+                buttonHeartContainer.appendChild(heart);
+
+                anime({
+                    targets: heart,
+                    translateY: [0, -100], // Fly up
+                    translateX: anime.random(-50, 50), // Fly sideways
+                    scale: [0, 1],
+                    opacity: [1, 0],
+                    duration: 1000,
+                    easing: 'easeOutQuad',
+                    complete: () => heart.remove()
+                });
+            }
+            
+            // Heart animation for the continuous background "rain" effect
+            function startHeartRain() {
+                const heartContainer = document.getElementById('heart-container');
+                const maxHearts = 120; // Set a cap for the number of hearts
+
+                const spawnHeart = () => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    
+                    const size = Math.random() * 20 + 10;
+                    heart.style.width = size + 'px';
+                    heart.style.height = size + 'px';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '-50px'; // Start above the screen
+
+                    heartContainer.appendChild(heart);
+                    
+                    anime({
+                        targets: heart,
+                        translateY: {
+                            value: '110vh', 
+                            duration: anime.random(6000, 10000) // Slower fall
+                        },
+                        rotate: {
+                            value: '360deg',
+                            duration: anime.random(6000, 10000),
+                            easing: 'easeInOutQuad'
+                        },
+                        opacity: {
+                            value: [1, 0],
+                            duration: 3000,
+                            easing: 'easeInQuad',
+                            delay: anime.random(3000, 5000)
+                        },
+                        scale: [
+                            { value: 0, duration: 0 },
+                            { value: 1.2, duration: 500, easing: 'spring(1, 80, 10, 0)' },
+                            { value: 1, duration: 500, easing: 'spring(1, 80, 10, 0)' }
+                        ],
+                        complete: () => heart.remove()
+                    });
+                };
+
+                // Continuously spawn hearts
+                setInterval(spawnHeart, 500); // Spawn a heart every 500ms
+            }
+
+            // Function for the final page animation
+            function showFinalPage() {
+                 const finalPage = pages[pages.length - 1];
+                 const previousPage = pages[currentPageIndex];
+                 
+                 // Animate out the previous page
+                 anime({
+                    targets: previousPage,
+                    opacity: 0,
+                    translateX: '-50%',
+                    translateY: '-40%',
+                    scale: 0.9,
+                    duration: 600,
+                    easing: 'easeInOutQuart',
+                    complete: () => {
+                        previousPage.classList.remove('active');
+                        previousPage.style.pointerEvents = 'none';
+                        finalPage.classList.add('active');
+                        
+                        // Change background color for a dramatic effect
+                        anime({
+                            targets: 'body',
+                            backgroundColor: ['var(--bg-color-end)', 'var(--final-bg-color)'],
+                            duration: 1200,
+                            easing: 'easeInOutQuad'
+                        });
+
+                        // Animate in the final message after a delay
+                        anime({
+                            targets: finalPage.querySelector('h2'),
+                            opacity: [0, 1],
+                            scale: [0.8, 1.2, 1],
+                            duration: 1800,
+                            delay: 500,
+                            easing: 'spring(1, 80, 10, 0)'
+                        });
+                        anime({
+                            targets: finalPage.querySelector('p'),
+                            opacity: [0, 1],
+                            translateY: [20, 0],
+                            duration: 1500,
+                            delay: 800,
+                            easing: 'easeOutQuad',
+                        });
+                    }
+                 });
+            }
+
+            // Attach event listeners to all next buttons and animate hearts on click
+            document.getElementById('next-btn-0').addEventListener('click', (event) => {
+                animateButtonHeart(event.currentTarget);
+                goToNextPage();
+            });
+            document.getElementById('next-btn-1').addEventListener('click', (event) => {
+                animateButtonHeart(event.currentTarget);
+                goToNextPage();
+            });
+            document.getElementById('next-btn-2').addEventListener('click', (event) => {
+                animateButtonHeart(event.currentTarget);
+                goToNextPage();
+            });
+            document.getElementById('next-btn-3').addEventListener('click', (event) => {
+                animateButtonHeart(event.currentTarget);
+                goToNextPage();
+            });
+            document.getElementById('next-btn-4').addEventListener('click', (event) => {
+                animateButtonHeart(event.currentTarget);
+                goToNextPage();
+            });
+            document.getElementById('next-btn-5').addEventListener('click', (event) => {
+                animateButtonHeart(event.currentTarget);
+                goToNextPage();
+            });
+            document.getElementById('next-btn-6').addEventListener('click', (event) => {
+                animateButtonHeart(event.currentTarget);
+                showFinalPage();
+            });
+
+            // Start the heart rain immediately
+            startHeartRain();
+        });
+    </script>
+</body>
+</html>
